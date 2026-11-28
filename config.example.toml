@@ -1,0 +1,28 @@
+# Chronicle configuration.
+# Copy this file to config.toml (or run:  python -m chronicle init) and fill it in.
+# config.toml is git-ignored. Never commit a real key.
+#
+# The only key you need is a free Gemini key. Without it, Chronicle still runs and
+# prints a plain list of events, births and the quote.
+# A key can also come from an environment variable (GEMINI_API_KEY).
+
+[history]
+events = 6          # how many notable events to pull
+births = 4          # how many notable births to pull
+show_births = true
+show_quote = true
+
+[assistant]
+# Settings for the everyday skills (ask, weather, notes).
+units = "metric"        # "metric" (Celsius, km/h) or "imperial" (Fahrenheit, mph)
+use_reference = true    # for "ask", look up a quick reference before answering
+
+[keys]
+gemini_api_key = ""      # free, at https://aistudio.google.com/apikey
+anthropic_api_key = ""   # optional backup writer, https://console.anthropic.com
+
+[think]
+provider = "gemini"
+gemini_model = "gemini-3.5-flash-lite"
+gemini_backup_models = ["gemini-3.5-flash", "gemini-3.6-flash"]
+claude_model = "claude-opus-5-5"
